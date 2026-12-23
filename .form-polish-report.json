@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "Schüler": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln und keine Standardwerte."
+    },
+    "Lehrkräfte": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder, daher keine Formeln oder Standardwerte."
+    },
+    "Unterrichtsstunden": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "datum_uhrzeit",
+        "dauer_minuten",
+        "status"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formel, da es nur ein Datum und eine Dauer gibt und keinen Preis oder Zahlenwert über applookup, mit dem sich rechnen ließe."
+    }
+  }
+}

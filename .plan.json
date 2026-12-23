@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Die Anwendung verwaltet den Unterricht einer kleinen Musikschule. Du pflegst Schüler und Lehrkräfte mit ihrem Instrument und planst Unterrichtsstunden mit Schüler, Lehrkraft, Datum mit Uhrzeit und Dauer in Minuten. Stunden haben den Status geplant, stattgefunden oder abgesagt und eine Notiz. Du kannst Stunden planen, absagen und auf der Übersicht sehen, wer diese Woche Unterricht hat.",
+    "outside_users": [],
+    "roles": [
+      "Schulleitung"
+    ],
+    "main_tasks": [
+      "Unterrichtsstunde planen",
+      "Unterrichtsstunde absagen",
+      "Wochenübersicht des Unterrichts ansehen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Schulleitung",
+        "role": "administrator",
+        "apps": [
+          "schueler",
+          "lehrkraefte",
+          "unterrichtsstunden"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "stunde-planen",
+      "label": {
+        "de": "Stunde planen",
+        "en": "Schedule lesson"
+      },
+      "description": "Eine neue Unterrichtsstunde mit Schüler, Lehrkraft, Termin und Dauer anlegen, ohne dass sich die Lehrkraft überschneidet.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "unterrichtsstunden",
+          "op": "create",
+          "when": "always",
+          "fields": {
+            "schueler": "picked",
+            "lehrkraft": "picked",
+            "datum_uhrzeit": "user",
+            "dauer_minuten": "user",
+            "status": "fixed:geplant",
+            "notiz": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `stunde-planen` — Stunde planen\nEine neue Unterrichtsstunde mit Schüler, Lehrkraft, Termin und Dauer anlegen, ohne dass sich die Lehrkraft überschneidet.\n\n## Your hook — import it, never rebuild what it owns\n`import { useStundePlanenFlow } from '@/lib/journey/flows/StundePlanen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick: schueler, lehrkraft), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Schüler auswählen\n2. Lehrkraft auswählen\n3. Datum, Uhrzeit und Dauer in Minuten eingeben\n4. Optional eine Notiz erfassen\n5. Prüfen und speichern\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- creates `unterrichtsstunden`:\n    - `schueler`: from the record the user picks in this flow\n    - `lehrkraft`: from the record the user picks in this flow\n    - `datum_uhrzeit`: the user enters it (bind it through the layer: form.field/…)\n    - `dauer_minuten`: the user enters it (bind it through the layer: form.field/…)\n    - `status`: fixed value `geplant` — set it in the plan step's values, never ask\n    - `notiz`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `schueler` columns vorname, nachname, email\n- `lehrkraefte` columns vorname, nachname, instrument\n\n## Checks BEFORE the write (block the submit with the message when they fail) — pass them as the hook's `check` option (fresh reads; return the message that refuses, or null): never call useJourneySubmit yourself\n- unique (field=`unterrichtsstunden.datum_uhrzeit`, per=`unterrichtsstunden.lehrkraft`, status=`unterrichtsstunden.status`, free=`abgesagt,stattgefunden`) — message: „Die Lehrkraft hat zu dieser Zeit schon eine Stunde.“\n\n## Success page\n- shows: `unterrichtsstunden.datum_uhrzeit`, `unterrichtsstunden.schueler`, `unterrichtsstunden.lehrkraft`\n- next flows to offer: `stunde-absagen`\n\n## Never write these — another flow or a tool owns them\n"
+    },
+    {
+      "slug": "stunde-absagen",
+      "label": {
+        "de": "Stunde absagen",
+        "en": "Cancel lesson"
+      },
+      "description": "Eine geplante Unterrichtsstunde auswählen und auf abgesagt setzen, optional mit Notiz zum Grund.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "unterrichtsstunden",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "fixed:abgesagt",
+            "notiz": "user"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `stunde-absagen` — Stunde absagen\nEine geplante Unterrichtsstunde auswählen und auf abgesagt setzen, optional mit Notiz zum Grund.\n\n## Your hook — import it, never rebuild what it owns\n`import { useStundeAbsagenFlow } from '@/lib/journey/flows/StundeAbsagen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `unterrichtsstunden`: `{...flow.picks.unterrichtsstunden.select} {...flow.pick('unterrichtsstunden')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Geplante Stunde auswählen\n2. Optional Grund in der Notiz festhalten\n3. Absage bestätigen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `unterrichtsstunden`:\n    - `status`: fixed value `abgesagt` — set it in the plan step's values, never ask\n    - `notiz`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `unterrichtsstunden` columns datum_uhrzeit, schueler, lehrkraft, dauer_minuten, status\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Absage zurücknehmen“ sets status=geplant\n- shows: `unterrichtsstunden.status`, `unterrichtsstunden.datum_uhrzeit`\n- next flows to offer: `stunde-planen`\n\n## Never write these — another flow or a tool owns them\n- `unterrichtsstunden.schueler` (owner: intent `stunde-planen`)\n- `unterrichtsstunden.lehrkraft` (owner: intent `stunde-planen`)\n- `unterrichtsstunden.datum_uhrzeit` (owner: intent `stunde-planen`)\n- `unterrichtsstunden.dauer_minuten` (owner: intent `stunde-planen`)\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Schüler und Lehrkräfte als Listen pflegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Stunden nach Schüler oder Lehrkraft durchsuchen und sortieren",
+      "feature": "search_filter"
+    }
+  ],
+  "ownership": {
+    "unterrichtsstunden": {
+      "schueler": "intent:stunde-planen",
+      "lehrkraft": "intent:stunde-planen",
+      "datum_uhrzeit": "intent:stunde-planen",
+      "dauer_minuten": "intent:stunde-planen",
+      "status": "intent:stunde-absagen",
+      "notiz": "intent:stunde-absagen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Unterrichtsstunden dieser Woche mit Status geplant, sortiert nach Datum und Uhrzeit, mit Schüler und Lehrkraft",
+      "Abgesagte Stunden der Woche erkennbar abgesetzt",
+      "Schnellzugriff auf Stunde planen und Stunde absagen"
+    ],
+    "hints": [
+      "Die Wochenübersicht liest die Stunden direkt, ein Werkzeug ist nicht nötig",
+      "Absagen setzt den Status auf abgesagt"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

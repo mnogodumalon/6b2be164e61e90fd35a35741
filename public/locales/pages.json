@@ -1,0 +1,23 @@
+{
+  "pages": {
+    "en": {
+      "Abgesagt": "Cancelled",
+      "Absagen": "Cancel",
+      "Alle vergangenen Stunden sind abgeschlossen.": "All past lessons are completed.",
+      "Bearbeiten": "Edit",
+      "Diese Woche haben {0} Unterricht — {1} geplant.": "This week {0} have lessons — {1} scheduled.",
+      "Diese Woche ist nichts mehr geplant — nächste Woche kommen {0}.": "Nothing more scheduled this week — {0} are coming next week.",
+      "Geplant diese Woche": "Scheduled this week",
+      "Heute": "Today",
+      "Noch keine Stunden in Sicht — plane die nächste Unterrichtsstunde.": "No lessons in sight yet — schedule the next lesson.",
+      "Noch offen — Stunde war schon": "Still open — lesson already took place",
+      "Nächste Woche": "Next week",
+      "Nächste Woche ist noch nichts geplant.": "Nothing is scheduled for next week yet.",
+      "Ohne Schüler": "Without students",
+      "Status klären": "Clarify status",
+      "Stunde absagen": "Cancel lesson",
+      "Stunde planen": "Schedule lesson"
+    }
+  },
+  "v": 1
+}

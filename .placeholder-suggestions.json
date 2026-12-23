@@ -1,0 +1,19 @@
+{
+  "SchuelerDialog.tsx": {
+    "vorname": "z. B. Lena",
+    "nachname": "z. B. Schneider",
+    "email": "z. B. lena@beispiel.de"
+  },
+  "LehrkraefteDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller",
+    "instrument": "z. B. Klavier, Gitarre"
+  },
+  "UnterrichtsstundenDialog.tsx": {
+    "schueler": "Welcher Schüler?",
+    "lehrkraft": "Welche Lehrkraft?",
+    "datum_uhrzeit": "Wann findet die Stunde statt?",
+    "dauer_minuten": "z. B. 45",
+    "notiz": "Hinweise zur Stunde"
+  }
+}

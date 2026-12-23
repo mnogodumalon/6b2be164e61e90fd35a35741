@@ -1,0 +1,1 @@
+Ich leite eine kleine Musikschule und brauche eine Anwendung für Unterrichtsstunden. Listen: Schüler (Vorname, Nachname, E-Mail, Telefon), Lehrkräfte (Name, Instrument), Unterrichtsstunden (Schüler, Lehrkraft, Datum mit Uhrzeit, Dauer in Minuten, Status: geplant, stattgefunden, abgesagt, Notiz). Ich will Stunden planen, absagen und sehen, wer diese Woche Unterricht hat.
