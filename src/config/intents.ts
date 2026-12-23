@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconCalendarPlus, IconCalendarOff } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/stunde-planen', label: { de: 'Stunde planen', en: 'Schedule lesson' }, icon: IconCalendarPlus, description: 'Eine neue Unterrichtsstunde mit Schüler, Lehrkraft, Termin und Dauer anlegen' },
+  { path: '/intents/stunde-absagen', label: { de: 'Stunde absagen', en: 'Cancel lesson' }, icon: IconCalendarOff, description: 'Eine geplante Unterrichtsstunde auswählen und absagen' },
   // </custom:intents>
 ];
 
@@ -52,7 +55,7 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;
 
 /**
  * When the Phase-1 bundle was deployed (ISO, set by the service together with

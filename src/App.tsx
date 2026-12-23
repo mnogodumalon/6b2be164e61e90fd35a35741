@@ -25,6 +25,9 @@ const FilesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ defaul
 const PublicPagesPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.PublicPagesPage })));
 const FlowsPage = lazy(() => import('@/pages/WorkbenchPage').then(m => ({ default: m.FlowsPage })));
 // <custom:imports>
+const IntentStundePlanenPage = lazy(() => import('@/pages/intents/StundePlanenPage'));
+import { DashboardSkeleton } from '@/components/DashboardStates';
+const IntentStundeAbsagenPage = lazy(() => import('@/pages/intents/StundeAbsagenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -134,6 +137,8 @@ export default function App() {
                 <Route path="ablaeufe/:slug" element={<FlowsPage />} />
                 <Route path="ablaeufe/:slug/:tab" element={<FlowsPage />} />
                 {/* <custom:routes> */}
+                <Route path="intents/stunde-planen" element={<Suspense fallback={<DashboardSkeleton />}><IntentStundePlanenPage /></Suspense>} />
+                <Route path="intents/stunde-absagen" element={<Suspense fallback={<DashboardSkeleton />}><IntentStundeAbsagenPage /></Suspense>} />
                 {/* </custom:routes> */}
                 {/* An unknown hash (a bookmark from before a rebuild renamed the
                     flows, a mistyped link) must not be a blank page. */}
